@@ -175,3 +175,17 @@ class TestAccount(unittest.TestCase):
         """It should not Deserialize an account with a TypeError"""
         account = Account()
         self.assertRaises(DataValidationError, account.deserialize, [])
+
+    def test_repr(self):
+        """It should return a string representation of an Account"""
+        account = Account(name="Foo")
+        self.assertEqual(repr(account), "<Account Foo id=[None]>")
+
+    def test_deserialize_without_date_joined(self):
+        """It should Deserialize an account without date_joined using today's date"""
+        account = AccountFactory()
+        serial_account = account.serialize()
+        del serial_account["date_joined"]
+        new_account = Account()
+        new_account.deserialize(serial_account)
+        self.assertIsNotNone(new_account.date_joined)
